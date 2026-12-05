@@ -1,10 +1,10 @@
-// Vigil on Unity's service worker (build 60166e0eb810): unseals each file of the Unity player with the content key,
+// Vigil on Unity's service worker (build 002eb79e0df2): unseals each file of the Unity player with the content key,
 // itself unsealed with the password's key the gate keeps; keeps the sealed copies by hash for offline play.
-const BUILD = "60166e0eb810";
+const BUILD = "002eb79e0df2";
 /** Each file: its content type, the SHA-256 of its sealed copy (enc/<path>), 1 when gzipped before sealing, how many
  * parts it is sent up in, and its size as served (its Content-Length, so the loader can show its progress); a file in
  * parts (enc/<path>.0, .1, …) has each part's hash and gzip flag in a list. */
-const FILES = {"Build/WebGPU.data":["application/octet-stream",["5116ebaaa160bc1873ca24b0fc86bc65bdf028fda3df69a6fbec48f57804b097","aed596f858e158f5e6b74866525b3fb1a1304e5d96943e30fa8524fee00435c3","f13e32ce716c44605259dfa91a80c26552c424b210dbde1e8a5fd3f79cf443e6","3388da0992204169e4f54e1859caa12a43040687ee707e0d8b6098cf7357a430","281d20ee9591c6cbfdc05d89d52b35f6e319b67a16800ad34df9d05fea5e382c"],[1,1,1,1,1],5,364363226],"Build/WebGPU.framework.js":["text/javascript","203c65ea5cb95655722990852ea0ef286f15ef0b4f6bb09132b5ae240118dbb5",1,1,466376],"Build/WebGPU.loader.js":["text/javascript","9dbf64f1265253256ba2ba13e95bbe1715c93eb0921e34e1777bb7cd5a1dbf41",1,1,20161],"Build/WebGPU.wasm":["application/wasm","75a8c5024c7ffb826cef4f9a35609438a18db4204abb744ea643585f4754ea6b",1,1,54306111]};
+const FILES = {"Build/WebGPU.data":["application/octet-stream",["f8ac265500a701047888836271215782cb1a368ac42e90d3341fe62c9203b2b4","337e6d7f2fb2f91edff14cbe75dd903d5bb24f0b6400f5904602e76eb41aaca4","f77959b2380f94ffd5bf73c5b5a981b32c807cf85ae772fb90b69de78341384f","1b4a91a42ee3b80af5bff75890ecb86b921df0aba0a85c2948cd93f00a39d2b6","59dd9461ebaffa2b491bd40e9131d371d75b29c81d5e307a7ab17042a91fe832"],[1,1,1,1,1],5,364349672],"Build/WebGPU.framework.js":["text/javascript","ce51c41f7e42d42bde6ea36d73a009348220ef22c75f8ed74ecf4d0e077a20aa",1,1,466451],"Build/WebGPU.loader.js":["text/javascript","67c68d1dc30ca8ee7ba4d6d6c5218410abec393393ba51713d580dbb6f77d002",1,1,20161],"Build/WebGPU.wasm":["application/wasm","f9017b9087d46c29da009f16a97af367d7e69b484bb02413a347a850f9890ddd",1,1,54329255]};
 const PAGE = 'unity-vigil-build-' + BUILD;
 /** The app's plain files: fresh when online, kept for offline (the installed app opens on the gate). */
 const GATE = ['manifest.webmanifest', 'gate-font.ttf', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
